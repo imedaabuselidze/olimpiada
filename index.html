@@ -155,12 +155,20 @@ section>.topics{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
 .dir{width:100%;max-width:1040px;display:flex;gap:8px;margin-top:16px}
 .dir a{flex:1;display:grid;place-items:center;text-align:center;padding:11px 12px;border-radius:14px;background:var(--card);color:var(--mute);font-weight:800;text-decoration:none}
 .dir a[aria-current=page]{background:var(--gold);color:var(--goldink)}
-@media(max-width:600px){.dir a{padding:10px 6px;font-size:14.5px}}
+@media(max-width:600px){.dir{gap:6px}.dir a{padding:9px 5px;font-size:13.5px;line-height:1.35}}
+.dir{align-items:stretch;gap:6px;margin-top:8px}
+.dir a{padding:6px 10px;border-radius:10px;font-size:14px;line-height:1.3}
+.dir .hm,.fsb{flex:none;width:36px;min-height:36px;padding:0;border:0;border-radius:10px;background:var(--card);color:var(--mute);display:grid;place-items:center;cursor:pointer}.dir .hm svg{width:15px;height:15px}.fsb:hover,.dir .hm:hover{color:#fff;background:var(--card2)}.fsb[hidden]{display:none}
+h1,.hd h1,.head h1{font-size:clamp(20px,3.4vw,24px)!important;line-height:1.25}main>h1{margin:12px 0 4px!important}
+.dir .sm{display:none}
+@media(max-width:760px){.dir .lg{display:none}.dir .sm{display:inline}}
+@media(max-width:600px){.dir{gap:4px}.dir a{padding:5px 3px;font-size:12.5px;line-height:1.3}.dir .hm,.fsb{width:30px}}
+@media(max-width:370px){.dir a{font-size:11px}.dir .hm,.fsb{width:26px}}
+@media print{.dir{display:none}}
 </style>
 </head>
 <body>
-<div class="top"><a href="https://imedaabuselidze.github.io/math/" target="_top"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v4l-2-2H9.5l5 6-5 6H17l2-2v4H5l7-8z" fill="#fff"/></svg></span>Math-360</a></div>
-<nav class="dir" aria-label="მიმართულება"><a href="index.html" aria-current="page">აჭარის ოლიმპიადა</a><a href="saolimpiado_amocanebi.html">საოლიმპიადო ამოცანები</a></nav>
+<nav class="dir" aria-label="მიმართულება"><a class="hm" title="Math-360" aria-label="Math-360" href="https://imedaabuselidze.github.io/math/" target="_top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v4l-2-2H9.5l5 6-5 6H17l2-2v4H5l7-8z" fill="currentColor"/></svg></a><a href="index.html" aria-label="აჭარის ოლიმპიადა" aria-current="page"><span class="lg">აჭარის ოლიმპიადა</span><span class="sm">აჭარა</span></a><a href="erovnuli_olimpiada.html" aria-label="ეროვნული ოლიმპიადა"><span class="lg">ეროვნული ოლიმპიადა</span><span class="sm">ეროვნული</span></a><a href="komarovis_olimpiada.html" aria-label="კომაროვის ოლიმპიადა"><span class="lg">კომაროვის ოლიმპიადა</span><span class="sm">კომაროვი</span></a><a href="saolimpiado_amocanebi.html" aria-label="საოლიმპიადო ამოცანები"><span class="lg">საოლიმპიადო ამოცანები</span><span class="sm">ამოცანები</span></a><button type="button" class="fsb" id="fsb" title="სრულ ეკრანზე" aria-label="სრულ ეკრანზე"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/></svg></button></nav>
 <main id="app"></main>
 <footer><a href="#k">მასწავლებლისთვის: დავალების შედგენა</a><br>© იმედა აბუსელიძე &amp; ნოდარ ბერიძე<br>Gmail: <a href="mailto:math360gradusi@gmail.com">math360gradusi@gmail.com</a></footer>
 <script>
@@ -1270,6 +1278,16 @@ function route(){
 }
 if(ST.ct&&!ST.ct.over)watch();
 addEventListener('hashchange',route);route();
+</script>
+<script>
+/* სრულ ეკრანზე გახსნა. სხვა გვერდში ჩასმულს თუ ნებართვა არ აქვს, ახალ ჩანართში იხსნება */
+(()=>{const d=document,e=d.documentElement,b=d.getElementById('fsb'),fr=window.self!==window.top;
+const rq=e.requestFullscreen||e.webkitRequestFullscreen,ex=d.exitFullscreen||d.webkitExitFullscreen,on=()=>d.fullscreenElement||d.webkitFullscreenElement;
+const can=rq&&(d.fullscreenEnabled||d.webkitFullscreenEnabled),tab=()=>window.open(location.href,'_blank');
+if(!can&&!fr){b.hidden=true;return}
+b.onclick=()=>{if(!can)return tab();if(on())return ex.call(d);const r=rq.call(e);if(r&&r.catch)r.catch(()=>{if(fr)tab()})};
+const up=()=>{b.title=on()?'ეკრანის დაპატარავება':'სრულ ეკრანზე',b.setAttribute('aria-label',b.title)};
+d.addEventListener('fullscreenchange',up);d.addEventListener('webkitfullscreenchange',up)})();
 </script>
 </body>
 </html>
